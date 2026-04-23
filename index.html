@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Análisis Numérico — Búsqueda de Raíces · UniEspinal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ══════════════════ BANNER INSTITUCIONAL ══════════════════ -->
+  <div class="inst-banner">
+    <div class="inst-banner-inner">
+
+      <div class="inst-logo-wrap">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" class="inst-svg">
+          <circle cx="32" cy="32" r="30" stroke="rgba(212,175,55,0.5)" stroke-width="1.5"/>
+          <circle cx="32" cy="32" r="22" stroke="rgba(212,175,55,0.3)" stroke-width="1"/>
+          <!-- mortarboard -->
+          <polygon points="32,10 50,19 32,28 14,19" fill="rgba(212,175,55,0.9)"/>
+          <rect x="31" y="19" width="2" height="8" fill="rgba(212,175,55,0.6)"/>
+          <rect x="47" y="19" width="2" height="9" fill="rgba(212,175,55,0.5)" rx="1"/>
+          <!-- book lines -->
+          <rect x="18" y="32" width="13" height="16" rx="2" fill="rgba(255,255,255,0.85)"/>
+          <rect x="33" y="32" width="13" height="16" rx="2" fill="rgba(255,255,255,0.5)"/>
+          <line x1="31" y1="32" x2="31" y2="48" stroke="rgba(212,175,55,0.7)" stroke-width="1.5"/>
+        </svg>
+      </div>
+
+      <div class="inst-center">
+        <p class="inst-country">República de Colombia</p>
+        <h1 class="inst-uni">UniEspinal</h1>
+        <p class="inst-faculty">Facultad de Ingeniería · Ingeniería de Sistemas</p>
+      </div>
+
+      <div class="inst-right">
+        <div class="inst-field-row">
+          <span class="inst-field-label">Asignatura</span>
+          <span class="inst-field-value">Análisis Numérico</span>
+        </div>
+        <div class="inst-divider-h"></div>
+        <div class="inst-field-row">
+          <span class="inst-field-label">Estudiante</span>
+          <span class="inst-field-value highlight">Erick Felipe Amia Wilches</span>
+        </div>
+        <div class="inst-field-row">
+          <span class="inst-field-label">Semestre</span>
+          <span class="inst-field-value">6A &nbsp;·&nbsp; 2026</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════ TOPBAR FIJA ══════════════════ -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <span class="topbar-brand">AN · Búsqueda de Raíces</span>
+        <span class="topbar-sep">|</span>
+        <span class="topbar-chapter">Capítulo 6 · Chapra &amp; Canale</span>
+      </div>
+      <div class="topbar-links">
+        <a href="#ex61" class="tn">6.1</a><a href="#ex62" class="tn">6.2</a>
+        <a href="#ex63" class="tn">6.3</a><a href="#ex64" class="tn">6.4</a>
+        <a href="#ex65" class="tn">6.5</a><a href="#ex66" class="tn">6.6</a>
+        <a href="#ex67" class="tn">6.7</a><a href="#ex68" class="tn">6.8</a>
+        <a href="#ex69" class="tn">6.9</a><a href="#ex610" class="tn">6.10</a>
+        <a href="#ex611" class="tn">6.11</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════ LAYOUT ══════════════════ -->
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-head">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect y="1" width="14" height="2" rx="1" fill="currentColor"/><rect y="6" width="14" height="2" rx="1" fill="currentColor"/><rect y="11" width="14" height="2" rx="1" fill="currentColor"/></svg>
+        Índice de Ejercicios
+      </div>
+
+      <ul class="nav-list">
+        <li><a href="#ex61" class="nav-link"><span class="nn">6.1</span><span class="nt">Punto Fijo · sin(√x)−x</span><span class="badge-pf">PF</span></a></li>
+        <li><a href="#ex62" class="nav-link"><span class="nn">6.2</span><span class="nt">Cúbica · 4 métodos</span><span class="badge-multi">×4</span></a></li>
+        <li><a href="#ex63" class="nav-link"><span class="nn">6.3</span><span class="nt">Cuadrática · PF y NR</span><span class="badge-pf">PF</span></a></li>
+        <li><a href="#ex64" class="nav-link"><span class="nn">6.4</span><span class="nt">Cúbica · raíces reales</span><span class="badge-nr">NR</span></a></li>
+        <li><a href="#ex65" class="nav-link"><span class="nn">6.5</span><span class="nt">NR · peculiaridad</span><span class="badge-nr">NR</span></a></li>
+        <li><a href="#ex66" class="nav-link"><span class="nn">6.6</span><span class="nt">Secante · 3 cif. sig.</span><span class="badge-se">SE</span></a></li>
+        <li><a href="#ex67" class="nav-link"><span class="nn">6.7</span><span class="nt">sin+cos · 4 inicios</span><span class="badge-se">SE</span></a></li>
+        <li><a href="#ex68" class="nav-link"><span class="nn">6.8</span><span class="nt">x³·⁵ = 80</span><span class="badge-sm">SM</span></a></li>
+        <li><a href="#ex69" class="nav-link"><span class="nn">6.9</span><span class="nt">Cúbica · raíz mayor</span><span class="badge-nr">NR</span></a></li>
+        <li><a href="#ex610" class="nav-link"><span class="nn">6.10</span><span class="nt">7sin(x)eˣ−1</span><span class="badge-nr">NR</span></a></li>
+        <li><a href="#ex611" class="nav-link"><span class="nn">6.11</span><span class="nt">e⁻⁰·⁵ˣ(4−x)−2</span><span class="badge-nr">NR</span></a></li>
+      </ul>
+
+      <div class="sidebar-legend">
+        <p class="sl-title">Métodos</p>
+        <div class="sl-row"><span class="badge-pf">PF</span> Punto Fijo</div>
+        <div class="sl-row"><span class="badge-nr">NR</span> Newton-Raphson</div>
+        <div class="sl-row"><span class="badge-se">SE</span> Secante</div>
+        <div class="sl-row"><span class="badge-sm">SM</span> Sec. Modificada</div>
+      </div>
+
+      <div class="sidebar-student">
+        <div class="ss-avatar">EA</div>
+        <div>
+          <div class="ss-name">Erick F. Amia W.</div>
+          <div class="ss-sem">Semestre 6A · UniEspinal</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main-content">
+
+      <!-- 6.1 -->
+      <section class="ex-card" id="ex61">
+        <div class="ex-header" onclick="toggleCard('ex61')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.1</span>
+            <div>
+              <h2 class="ex-title">Iteración de Punto Fijo</h2>
+              <p class="ex-formula">\(f(x)=\sin(\sqrt{x})-x\)</p>
+              <p class="ex-meta">Localice la raíz · \(x_0=0.5\) · \(\varepsilon_a \leq 0.01\%\)</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-pf">PF</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex61">
+          <div class="method-pill pf">⚙ Iteración Simple de Punto Fijo</div>
+          <div class="formula-box">
+            <p>\(f(x) = \sin(\sqrt{x}) - x = 0\)</p>
+            <p>Reescribiendo: \(x = \sin(\sqrt{x})\) → \(g(x) = \sin(\sqrt{x})\)</p>
+            <p>Criterio de convergencia: \(|g'(x)| < 1\) cerca de la raíz</p>
+          </div>
+          <div class="two-col">
+            <div>
+              <h3 class="sec-label">⊞ Tabla de Iteraciones</h3>
+              <div id="table61" class="table-wrap"></div>
+              <div id="result61"></div>
+            </div>
+            <div>
+              <h3 class="sec-label">∿ Convergencia Lineal</h3>
+              <div id="conv61" class="table-wrap"></div>
+            </div>
+          </div>
+          <h3 class="sec-label">◈ Gráfica de la Función</h3>
+          <div id="plot61" class="plot-wrap"></div>
+        </div>
+      </section>
+
+      <!-- 6.2 -->
+      <section class="ex-card" id="ex62">
+        <div class="ex-header" onclick="toggleCard('ex62')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.2</span>
+            <div>
+              <h2 class="ex-title">Raíz Real Más Grande</h2>
+              <p class="ex-formula">\(f(x)=2x^3-11.7x^2+17.7x-5\)</p>
+              <p class="ex-meta">4 métodos · \(x_0=3\) · tres iteraciones · \(\varepsilon_a\) calculado</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-pf">PF</span><span class="badge-nr">NR</span><span class="badge-se">SE</span><span class="badge-sm">SM</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex62">
+          <div class="tabs-nav" id="tabs62">
+            <button class="tab-btn active" onclick="showTab('62','a')">a) Gráfica</button>
+            <button class="tab-btn" onclick="showTab('62','b')">b) Punto Fijo</button>
+            <button class="tab-btn" onclick="showTab('62','c')">c) Newton-Raphson</button>
+            <button class="tab-btn" onclick="showTab('62','d')">d) Secante</button>
+            <button class="tab-btn" onclick="showTab('62','e')">e) Sec. Modificada</button>
+          </div>
+          <div class="tab-content active" id="tab62-a">
+            <div class="method-pill graph">◉ Análisis Gráfico</div>
+            <p class="explanation">La gráfica muestra las tres raíces reales del polinomio. La raíz más grande se identifica como la intersección del eje \(x\) de mayor valor.</p>
+            <div id="plot62a" class="plot-wrap"></div>
+          </div>
+          <div class="tab-content" id="tab62-b">
+            <div class="method-pill pf">⚙ Iteración Simple de Punto Fijo — 3 iteraciones</div>
+            <div class="formula-box">
+              <p>\(g(x) = \dfrac{5 + 11.7x^2 - 2x^3}{17.7}\)</p>
+              <p>\(g'(x) = \dfrac{23.4x - 6x^2}{17.7}\)</p>
+            </div>
+            <div id="table62b" class="table-wrap"></div>
+            <div id="result62b"></div>
+          </div>
+          <div class="tab-content" id="tab62-c">
+            <div class="method-pill nr">∇ Newton-Raphson — 3 iteraciones, \(x_0=3\)</div>
+            <div class="formula-box">
+              <p>\(f(x) = 2x^3 - 11.7x^2 + 17.7x - 5\)</p>
+              <p>\(f'(x) = 6x^2 - 23.4x + 17.7\)</p>
+              <p>\(x_{n+1} = x_n - \dfrac{f(x_n)}{f'(x_n)}\)</p>
+            </div>
+            <div id="table62c" class="table-wrap"></div>
+            <div id="result62c"></div>
+          </div>
+          <div class="tab-content" id="tab62-d">
+            <div class="method-pill se">⟋ Método de la Secante — 3 iteraciones</div>
+            <div class="formula-box">
+              <p>\(x_{n+1} = x_n - f(x_n)\cdot\dfrac{x_n - x_{n-1}}{f(x_n)-f(x_{n-1})}\)</p>
+              <p>Valores iniciales: \(x_{-1}=3,\; x_0=4\)</p>
+            </div>
+            <div id="table62d" class="table-wrap"></div>
+            <div id="result62d"></div>
+          </div>
+          <div class="tab-content" id="tab62-e">
+            <div class="method-pill sm">δ Secante Modificada — 3 iteraciones, \(\delta=0.01\)</div>
+            <div class="formula-box">
+              <p>\(x_{n+1} = x_n - \dfrac{\delta x_n \cdot f(x_n)}{f(x_n+\delta x_n)-f(x_n)}\)</p>
+            </div>
+            <div id="table62e" class="table-wrap"></div>
+            <div id="result62e"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.3 -->
+      <section class="ex-card" id="ex63">
+        <div class="ex-header" onclick="toggleCard('ex63')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.3</span>
+            <div>
+              <h2 class="ex-title">Raíz de Cuadrática</h2>
+              <p class="ex-formula">\(f(x)=-0.9x^2+1.7x+2.5\)</p>
+              <p class="ex-meta">Punto Fijo y Newton-Raphson · \(x_0=5\) · \(\varepsilon_a &lt; 0.01\%\)</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-pf">PF</span><span class="badge-nr">NR</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex63">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('63','a')">a) Punto Fijo</button>
+            <button class="tab-btn" onclick="showTab('63','b')">b) Newton-Raphson</button>
+          </div>
+          <div class="tab-content active" id="tab63-a">
+            <div class="method-pill pf">⚙ Iteración de Punto Fijo</div>
+            <div class="formula-box">
+              <p>\(g(x) = \sqrt{\dfrac{1.7x + 2.5}{0.9}}\)</p>
+            </div>
+            <div id="table63a" class="table-wrap"></div>
+            <div id="result63a"></div>
+          </div>
+          <div class="tab-content" id="tab63-b">
+            <div class="method-pill nr">∇ Newton-Raphson</div>
+            <div class="formula-box">
+              <p>\(f(x) = -0.9x^2 + 1.7x + 2.5\)</p>
+              <p>\(f'(x) = -1.8x + 1.7\)</p>
+            </div>
+            <div id="table63b" class="table-wrap"></div>
+            <div id="result63b"></div>
+            <h3 class="sec-label">◈ Gráfica</h3>
+            <div id="plot63" class="plot-wrap"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.4 -->
+      <section class="ex-card" id="ex64">
+        <div class="ex-header" onclick="toggleCard('ex64')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.4</span>
+            <div>
+              <h2 class="ex-title">Raíces Reales de Cúbica</h2>
+              <p class="ex-formula">\(f(x)=-1+5.5x-4x^2+0.5x^3\)</p>
+              <p class="ex-meta">Gráfica + Newton-Raphson · \(\varepsilon_a \leq 0.01\%\)</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-nr">NR</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex64">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('64','a')">a) Gráfica</button>
+            <button class="tab-btn" onclick="showTab('64','b')">b) Newton-Raphson</button>
+          </div>
+          <div class="tab-content active" id="tab64-a">
+            <div class="method-pill graph">◉ Análisis Gráfico</div>
+            <div id="plot64a" class="plot-wrap"></div>
+          </div>
+          <div class="tab-content" id="tab64-b">
+            <div class="method-pill nr">∇ Newton-Raphson — todas las raíces</div>
+            <div class="formula-box">
+              <p>\(f(x) = 0.5x^3 - 4x^2 + 5.5x - 1\)</p>
+              <p>\(f'(x) = 1.5x^2 - 8x + 5.5\)</p>
+            </div>
+            <div id="table64r1" class="table-wrap"></div>
+            <div id="table64r2" class="table-wrap"></div>
+            <div id="table64r3" class="table-wrap"></div>
+            <div id="result64"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.5 -->
+      <section class="ex-card" id="ex65">
+        <div class="ex-header" onclick="toggleCard('ex65')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.5</span>
+            <div>
+              <h2 class="ex-title">Newton-Raphson · Peculiaridad</h2>
+              <p class="ex-formula">\(f(x)=-1+5.5x-4x^2+0.5x^3\)</p>
+              <p class="ex-meta">Valores iniciales \(x_0=4.52\) y \(x_0=4.54\) · comportamiento singular</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-nr">NR</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex65">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('65','a')">a) \(x_0 = 4.52\)</button>
+            <button class="tab-btn" onclick="showTab('65','b')">b) \(x_0 = 4.54\)</button>
+          </div>
+          <div class="tab-content active" id="tab65-a">
+            <div class="method-pill nr">∇ Newton-Raphson con \(x_0 = 4.52\)</div>
+            <div id="table65a" class="table-wrap"></div>
+            <div id="result65a"></div>
+          </div>
+          <div class="tab-content" id="tab65-b">
+            <div class="method-pill nr">∇ Newton-Raphson con \(x_0 = 4.54\)</div>
+            <div id="table65b" class="table-wrap"></div>
+            <div id="result65b"></div>
+          </div>
+          <h3 class="sec-label">◈ Gráfica Comparativa</h3>
+          <div id="plot65" class="plot-wrap"></div>
+          <div id="explain65"></div>
+        </div>
+      </section>
+
+      <!-- 6.6 -->
+      <section class="ex-card" id="ex66">
+        <div class="ex-header" onclick="toggleCard('ex66')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.6</span>
+            <div>
+              <h2 class="ex-title">Raíz Real Más Pequeña</h2>
+              <p class="ex-formula">\(f(x)=-12-21x+18x^2-2.4x^3\)</p>
+              <p class="ex-meta">Gráfica + Secante · 3 cifras significativas</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-se">SE</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex66">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('66','a')">a) Gráfica</button>
+            <button class="tab-btn" onclick="showTab('66','b')">b) Secante</button>
+          </div>
+          <div class="tab-content active" id="tab66-a">
+            <div id="plot66a" class="plot-wrap"></div>
+          </div>
+          <div class="tab-content" id="tab66-b">
+            <div class="method-pill se">⟋ Método de la Secante</div>
+            <div class="formula-box">
+              <p>Para 3 cifras significativas: \(\varepsilon_s = 0.05\%\)</p>
+              <p>Valores iniciales: \(x_{-1}=-1,\; x_0=0\)</p>
+            </div>
+            <div id="table66b" class="table-wrap"></div>
+            <div id="result66b"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.7 -->
+      <section class="ex-card" id="ex67">
+        <div class="ex-header" onclick="toggleCard('ex67')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.7</span>
+            <div>
+              <h2 class="ex-title">Primera Raíz Positiva</h2>
+              <p class="ex-formula">\(f(x)=\sin x+\cos(1+x^2)-1\)</p>
+              <p class="ex-meta">Secante · 4 iteraciones · 3 pares de valores iniciales + gráfica</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-se">SE</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex67">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('67','a')">a) \(x_0=1.0,\,x_1=3.0\)</button>
+            <button class="tab-btn" onclick="showTab('67','b')">b) \(x_0=1.5,\,x_1=2.5\)</button>
+            <button class="tab-btn" onclick="showTab('67','c')">c) \(x_0=1.5,\,x_1=2.25\)</button>
+            <button class="tab-btn" onclick="showTab('67','d')">d) Gráfica</button>
+          </div>
+          <div class="tab-content active" id="tab67-a">
+            <div class="method-pill se">⟋ Secante · \(x_0=1.0,\; x_1=3.0\)</div>
+            <div id="table67a" class="table-wrap"></div>
+            <div id="result67a"></div>
+          </div>
+          <div class="tab-content" id="tab67-b">
+            <div class="method-pill se">⟋ Secante · \(x_0=1.5,\; x_1=2.5\)</div>
+            <div id="table67b" class="table-wrap"></div>
+            <div id="result67b"></div>
+          </div>
+          <div class="tab-content" id="tab67-c">
+            <div class="method-pill se">⟋ Secante · \(x_0=1.5,\; x_1=2.25\)</div>
+            <div id="table67c" class="table-wrap"></div>
+            <div id="result67c"></div>
+          </div>
+          <div class="tab-content" id="tab67-d">
+            <div class="method-pill graph">◉ Análisis Gráfico</div>
+            <div id="plot67" class="plot-wrap"></div>
+            <div id="explain67"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.8 -->
+      <section class="ex-card" id="ex68">
+        <div class="ex-header" onclick="toggleCard('ex68')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.8</span>
+            <div>
+              <h2 class="ex-title">Raíz de \(x^{3.5}=80\)</h2>
+              <p class="ex-formula">\(f(x)=x^{3.5}-80=0\)</p>
+              <p class="ex-meta">Secante Modificada · \(x_0=3.5,\;\delta=0.01,\;\varepsilon_s=0.1\%\)</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-sm">SM</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex68">
+          <div class="method-pill sm">δ Secante Modificada</div>
+          <div class="formula-box">
+            <p>\(f(x) = x^{3.5} - 80\)</p>
+            <p>\(x_{n+1} = x_n - \dfrac{\delta x_n \cdot f(x_n)}{f(x_n + \delta x_n) - f(x_n)}\)</p>
+          </div>
+          <div id="table68" class="table-wrap"></div>
+          <div id="result68"></div>
+          <h3 class="sec-label">◈ Gráfica</h3>
+          <div id="plot68" class="plot-wrap"></div>
+        </div>
+      </section>
+
+      <!-- 6.9 -->
+      <section class="ex-card" id="ex69">
+        <div class="ex-header" onclick="toggleCard('ex69')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.9</span>
+            <div>
+              <h2 class="ex-title">Raíz Real Más Grande</h2>
+              <p class="ex-formula">\(f(x)=x^3-6x^2+11x-6.1\)</p>
+              <p class="ex-meta">Gráfica · NR · Secante · Secante Modificada · 3 iter c/u</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-nr">NR</span><span class="badge-se">SE</span><span class="badge-sm">SM</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex69">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('69','a')">a) Gráfica</button>
+            <button class="tab-btn" onclick="showTab('69','b')">b) Newton-Raphson</button>
+            <button class="tab-btn" onclick="showTab('69','c')">c) Secante</button>
+            <button class="tab-btn" onclick="showTab('69','d')">d) Sec. Modificada</button>
+          </div>
+          <div class="tab-content active" id="tab69-a"><div id="plot69a" class="plot-wrap"></div></div>
+          <div class="tab-content" id="tab69-b">
+            <div class="method-pill nr">∇ Newton-Raphson — 3 iter, \(x_0=3.5\)</div>
+            <div class="formula-box">
+              <p>\(f(x) = x^3 - 6x^2 + 11x - 6.1\)</p>
+              <p>\(f'(x) = 3x^2 - 12x + 11\)</p>
+            </div>
+            <div id="table69b" class="table-wrap"></div>
+            <div id="result69b"></div>
+          </div>
+          <div class="tab-content" id="tab69-c">
+            <div class="method-pill se">⟋ Secante — 3 iter, \(x_{-1}=2.5,\;x_0=3.5\)</div>
+            <div id="table69c" class="table-wrap"></div>
+            <div id="result69c"></div>
+          </div>
+          <div class="tab-content" id="tab69-d">
+            <div class="method-pill sm">δ Sec. Modificada — 3 iter, \(x_0=3.5,\;\delta=0.01\)</div>
+            <div id="table69d" class="table-wrap"></div>
+            <div id="result69d"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.10 -->
+      <section class="ex-card" id="ex610">
+        <div class="ex-header" onclick="toggleCard('ex610')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.10</span>
+            <div>
+              <h2 class="ex-title">Menor Raíz Positiva</h2>
+              <p class="ex-formula">\(f(x)=7\sin(x)e^x-1\)</p>
+              <p class="ex-meta">Gráfica · Newton-Raphson 3 iter · Secante 5 iter</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-nr">NR</span><span class="badge-se">SE</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex610">
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('610','a')">a) Gráfica</button>
+            <button class="tab-btn" onclick="showTab('610','b')">b) Newton-Raphson</button>
+            <button class="tab-btn" onclick="showTab('610','c')">c) Secante</button>
+          </div>
+          <div class="tab-content active" id="tab610-a"><div id="plot610a" class="plot-wrap"></div></div>
+          <div class="tab-content" id="tab610-b">
+            <div class="method-pill nr">∇ Newton-Raphson — 3 iter, \(x_0=0.3\)</div>
+            <div class="formula-box">
+              <p>\(f(x) = 7\sin(x)e^x - 1\)</p>
+              <p>\(f'(x) = 7e^x(\sin x + \cos x)\)</p>
+            </div>
+            <div id="table610b" class="table-wrap"></div>
+            <div id="result610b"></div>
+          </div>
+          <div class="tab-content" id="tab610-c">
+            <div class="method-pill se">⟋ Secante — 5 iter, \(x_{-1}=0.5,\;x_0=0.4\)</div>
+            <div id="table610c" class="table-wrap"></div>
+            <div id="result610c"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6.11 -->
+      <section class="ex-card" id="ex611">
+        <div class="ex-header" onclick="toggleCard('ex611')">
+          <div class="ex-header-left">
+            <span class="ex-num">6.11</span>
+            <div>
+              <h2 class="ex-title">Newton-Raphson · Tres Conjeturas Iniciales</h2>
+              <p class="ex-formula">\(f(x)=e^{-0.5x}(4-x)-2\)</p>
+              <p class="ex-meta">Valores iniciales: 2, 6, 8 · análisis de divergencia y punto crítico</p>
+            </div>
+          </div>
+          <div class="ex-header-right">
+            <div class="ex-badges"><span class="badge-nr">NR</span></div>
+            <span class="ex-toggle">&#8964;</span>
+          </div>
+        </div>
+        <div class="ex-body" id="body-ex611">
+          <div class="formula-box">
+            <p>\(f(x) = e^{-0.5x}(4-x) - 2\)</p>
+            <p>\(f'(x) = e^{-0.5x}(0.5x - 3)\)</p>
+            <p class="formula-warn">⚠ Nota crítica: \(f'(6) = e^{-3}(3-3) = 0\) → división por cero con \(x_0=6\)</p>
+          </div>
+          <div class="tabs-nav">
+            <button class="tab-btn active" onclick="showTab('611','a')">a) \(x_0 = 2\)</button>
+            <button class="tab-btn" onclick="showTab('611','b')">b) \(x_0 = 6\) ⚠</button>
+            <button class="tab-btn" onclick="showTab('611','c')">c) \(x_0 = 8\) ✗</button>
+          </div>
+          <div class="tab-content active" id="tab611-a">
+            <div class="method-pill nr">∇ Newton-Raphson con \(x_0=2\)</div>
+            <div id="table611a" class="table-wrap"></div>
+            <div id="result611a"></div>
+          </div>
+          <div class="tab-content" id="tab611-b">
+            <div class="method-pill nr warn">⚠ Newton-Raphson con \(x_0=6\) — Punto Crítico</div>
+            <div id="table611b" class="table-wrap"></div>
+            <div id="result611b"></div>
+          </div>
+          <div class="tab-content" id="tab611-c">
+            <div class="method-pill nr warn">✗ Newton-Raphson con \(x_0=8\) — Divergencia</div>
+            <div id="table611c" class="table-wrap"></div>
+            <div id="result611c"></div>
+          </div>
+          <h3 class="sec-label">◈ Gráfica Comparativa</h3>
+          <div id="plot611" class="plot-wrap"></div>
+          <div id="explain611"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ══════════════════ FOOTER ══════════════════ -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-block">
+        <div class="footer-uni">UniEspinal</div>
+        <div class="footer-dept">Facultad de Ingeniería · Análisis Numérico</div>
+      </div>
+      <div class="footer-block footer-mid">
+        <div class="footer-row"><span class="fl">Estudiante</span><span class="fv">Erick Felipe Amia Wilches</span></div>
+        <div class="footer-row"><span class="fl">Semestre</span><span class="fv">6A · 2026</span></div>
+        <div class="footer-row"><span class="fl">Tema</span><span class="fv">Métodos de Búsqueda de Raíces</span></div>
+      </div>
+      <div class="footer-block footer-right">
+        <div class="footer-tech">Plotly.js · KaTeX · Vanilla JS</div>
+        <div class="footer-ref">Chapra &amp; Canale · Métodos Numéricos para Ingenieros</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" onload="renderMathInPage()"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
